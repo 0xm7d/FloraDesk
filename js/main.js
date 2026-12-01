@@ -1,3 +1,4 @@
 import { Fetchplant } from "./api.js";
+import { renderplants } from "./ui.js";
 const plants = await Fetchplant()
-console.log(plants.plants)
+renderplants(plants)

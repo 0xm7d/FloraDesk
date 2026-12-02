@@ -1,4 +1,6 @@
 import { validateName , validateQuantity , validatePrice , validateImage, validateCategory , validateExposure} from "./validation.js"
+import { renderplants } from "./ui.js"
+import { Updatekpis } from "./dashboard.js"
 const add_button = document.getElementById('add-plant-btn')
 const dialog = document.getElementById('plant-dialog')
 const cancel_button = document.getElementById('cancel-plant')
@@ -18,7 +20,7 @@ function clearErrors() {
         error.textContent = ""
     })
 }
-export function Crud(){
+export function Crud(plants){
     add_button.addEventListener('click', () => {
         dialog.showModal()
     })
@@ -101,6 +103,7 @@ image.addEventListener('input', () => {
             return
         }
         const new_objet = {
+            id : crypto.randomUUID(),
             name : name,
             scientificName : scientificName,
             category : category,
@@ -109,7 +112,12 @@ image.addEventListener('input', () => {
             price:Number(price),
             image : image
         }
-        console.log(new_objet)
+        plants.push(new_objet)
+        renderplants(plants)
+        Updatekpis(plants)
+        form.reset()
+        dialog.close()
+        console.log(plants.length)
 
     })
 }

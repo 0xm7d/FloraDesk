@@ -1,0 +1,115 @@
+import { validateName , validateQuantity , validatePrice , validateImage, validateCategory , validateExposure} from "./validation.js"
+const add_button = document.getElementById('add-plant-btn')
+const dialog = document.getElementById('plant-dialog')
+const cancel_button = document.getElementById('cancel-plant')
+const close_btn = document.getElementById('close-dialog')
+const form = document.getElementById('plant-form')
+const name_error = document.getElementById('name-error')
+const category_error = document.getElementById('category-error')
+const exposure_error = document.getElementById('exposure-error')
+const quantity_error = document.getElementById('quantity-error')
+const price_error = document.getElementById('price-error')
+const image_error = document.getElementById('image-error')
+
+function clearErrors() {
+    const errors = form.querySelectorAll('[id$="-error"]')
+
+    errors.forEach(error => {
+        error.textContent = ""
+    })
+}
+export function Crud(){
+    add_button.addEventListener('click', () => {
+        dialog.showModal()
+    })
+    close_btn.addEventListener('click', () => {
+        dialog.close()
+    })
+    cancel_button.addEventListener('click', () => {
+        dialog.close()
+    })
+const name = document.getElementById('plant-name')
+name.addEventListener('input',()=> {
+    const value = name.value
+    if(!validateName(value)){
+        name_error.textContent = "Name must contain at least 2 letters."
+    }
+    else
+        name_error.textContent = ""
+})
+const quantity = document.getElementById('plant-quantity')
+quantity.addEventListener('input', () => {
+    const value = quantity.value
+    if(!validateQuantity(value)){
+        quantity_error.textContent = "Quantity must be a non-negative integer."
+    }
+    else
+        quantity_error.textContent = ""
+})
+
+const price = document.getElementById('plant-price')
+price.addEventListener('input', () => {
+    const value = price.value
+    if(!validatePrice(value)){
+        price_error.textContent = "Price must be a valid number greater than 0."
+    }
+    else
+        price_error.textContent = ""
+})
+
+const image = document.getElementById('plant-image')
+image.addEventListener('input', () => {
+    const value = image.value
+    if(!validateImage(value)){
+        image_error.textContent = "Please enter a valid HTTP or HTTPS URL."
+    }
+    else
+        image_error.textContent = ""
+})
+    form.addEventListener('submit', (e) => {
+        e.preventDefault()
+        clearErrors()
+        const name = document.getElementById('plant-name').value
+        if(!validateName(name)){
+            name_error.textContent = "Name must contain at least 2 letters."
+            return
+        }
+        const scientificName = document.getElementById('scientific-name').value
+        const category = document.getElementById('plant-category').value
+        if(!validateCategory(category)){
+            category_error.textContent = "Please select a valid category."
+            return
+        }
+        const exposure = document.getElementById('plant-exposure').value
+        if(!validateExposure(exposure)){
+            exposure_error.textContent = "Please select a valid exposure."
+            return
+        }
+        const quantity = document.getElementById('plant-quantity').value
+        if(!validateQuantity(quantity)){
+            quantity_error.textContent = "Please select a valid category."
+            return
+        }
+        const price = document.getElementById('plant-price').value
+        if(!validatePrice(price)){
+            price_error.textContent = "Price must be a valid number greater than 0."
+            return
+        }
+        const image = document.getElementById('plant-image').value
+        if(!validateImage(image)){
+            image_error.textContent = "Please enter a valid HTTP or HTTPS URL."
+            return
+        }
+        const new_objet = {
+            name : name,
+            scientificName : scientificName,
+            category : category,
+            exposition : exposure,
+            quantity:Number(quantity),
+            price:Number(price),
+            image : image
+        }
+        console.log(new_objet)
+
+    })
+}

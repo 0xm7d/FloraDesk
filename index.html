@@ -216,10 +216,10 @@
                     </span>
                 </p>
                 <div class="flex gap-2">
-                    <button type="button"data-action="edit"class="flex-1 border border-gray-200 text-primary rounded-lg py-2 text-sm hover:bg-green-50">
+                    <button type="button"id="edit-btn"class="flex-1 border border-gray-200 text-primary rounded-lg py-2 text-sm hover:bg-green-50">
                         Edit
                     </button>
-                    <button type="button" data-action="delete" class="flex-1 bg-red-50 text-red-600 rounded-lg py-2 text-sm hover:bg-red-100">
+                    <button type="button" id="delete-btn" class="flex-1 bg-red-50 text-red-600 rounded-lg py-2 text-sm hover:bg-red-100">
                         Delete
                     </button>
                 </div>
@@ -258,11 +258,11 @@
                     </label>
                     <select id="plant-category" name="category"required aria-describedby="category-error" class="w-full border border-gray-200 rounded-xl px-4 py-3">
                         <option value="">Select category</option>
-                        <option value="indoor">Indoor Plants</option>
-                        <option value="aromatic">Aromatic Plants</option>
-                        <option value="fruit-tree">Fruit Trees</option>
-                        <option value="succulent">Succulents</option>
-                        <option value="ornamental">Ornamental Plants</option>
+                        <option value="Plante d'intérieur">Indoor Plants</option>
+                        <option value="Aromatique">Aromatic Plants</option>
+                        <option value="Arbre fruitier">Fruit Trees</option>
+                        <option value="Succulente">Succulents</option>
+                        <option value="Plante ornementale">Ornamental Plants</option>
                     </select>
                     <p id="category-error" aria-live="polite" class="text-xs text-red-600 mt-1">
                     </p>
@@ -273,9 +273,10 @@
                     </label>
                     <select id="plant-exposure" name="exposure" required aria-describedby="exposure-error" class="w-full border border-gray-200 rounded-xl px-4 py-3">
                         <option value="">Select exposure</option>
-                        <option value="full-sun">Full Sun</option>
-                        <option value="partial-shade">Partial Shade</option>
-                        <option value="shade">Shade</option>
+                        <option value="Plein soleil">Full Sun</option>
+                        <option value="Mi-ombre">Partial Shade</option>
+                        <option value="Ombre">Shade</option>
+                        <option value="Lumière indirecte">Indirect Light</option>
                     </select>
                     <p id="exposure-error" aria-live="polite" class="text-xs text-red-600 mt-1">
                     </p>

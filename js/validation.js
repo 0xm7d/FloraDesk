@@ -2,8 +2,8 @@ const nameregex = /^[a-zA-Z]{2,}$/
 const quantityregex = /^[0-9]+$/
 const priceregex = /^\d+(\.\d+)?$/
 const imageregex = /^https?:\/\/\S+$/
-const categories = ["indoor", "aromatic", "fruit-tree", "succulent", "ornamental"]
-const exposures = ["full-sun", "partial-shade", "shade"]
+const categories = ["Plante d'intérieur","Aromatique","Arbre fruitier","Succulente","Plante ornementale"]
+const exposures = ["Plein soleil","Mi-ombre","Ombre","Lumière indirecte"]
 export function validateName(name){
     return nameregex.test(name.trim())
 }

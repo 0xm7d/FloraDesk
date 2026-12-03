@@ -13,6 +13,7 @@ export function renderplants(plants){
     for(const plant of plants){
         const card = template.content.cloneNode(true)
         const editBtn = card.querySelector('.edit-btn')
+        const deleteBtn = card.querySelector('.delete-btn')
             card.querySelector('[data-field="name"]').textContent = plant.name
             card.querySelector('[data-field="scientific-name"]').textContent = plant.scientificName
             card.querySelector('[data-field="category"]').textContent = plant.category
@@ -23,6 +24,7 @@ export function renderplants(plants){
             const critic = card.querySelector('[data-field="critical-stock"]')
             if(plant.quantity <= 5)
                 critic.classList.remove('hidden')
+            deleteBtn.dataset.id = plant.id
             editBtn.dataset.id = plant.id
             container.appendChild(card)
        }

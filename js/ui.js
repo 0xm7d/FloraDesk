@@ -4,6 +4,7 @@ const dialog = document.getElementById('plant-dialog')
 export function renderplants(plants){
     // console.log(plants)
     container.innerHTML = ""
+    document.getElementById('results-count').textContent = plants.length
     const empty_state = document.getElementById('empty-state')
     if(plants.length <= 0){
         empty_state.classList.remove('hidden')

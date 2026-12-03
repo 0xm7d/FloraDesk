@@ -13,6 +13,10 @@ const exposure_error = document.getElementById('exposure-error')
 const quantity_error = document.getElementById('quantity-error')
 const price_error = document.getElementById('price-error')
 const image_error = document.getElementById('image-error')
+const deleteDialog = document.getElementById('delete-dialog')
+const deletePlantName = document.getElementById('delete-plant-name')
+const cancelDelete = document.getElementById('cancel-delete')
+const confirmDelete = document.getElementById('confirm-delete')
 
 function clearErrors() {
     const errors = form.querySelectorAll('[id$="-error"]')
@@ -23,6 +27,7 @@ function clearErrors() {
 }
 export function Crud(plants){
     let selectedPlant = null
+    let plantToDelete  = null
     container.addEventListener('click',(e) => {
         if(e.target.classList.contains('edit-btn')){
             const id = e.target.dataset.id
@@ -40,6 +45,33 @@ export function Crud(plants){
             dialog.showModal()
         }
        })
+    container.addEventListener('click',(e) => {
+        if(e.target.classList.contains('delete-btn')){
+            const id = e.target.dataset.id
+            plantToDelete = plants.find(plant => plant.id === id)
+            if(!plantToDelete)
+                return
+            deletePlantName.textContent = plantToDelete.name
+            deleteDialog.showModal()
+        }
+    })
+    cancelDelete.addEventListener('click',() => {
+        deleteDialog.close()
+        plantToDelete = null
+    })
+    confirmDelete.addEventListener('click',() => {
+        if (!plantToDelete)
+            return
+        const index = plants.findIndex(plant => plant.id === plantToDelete.id)
+        if (index === -1)
+            return
+        console.log(index)
+        plants.splice(index,1)
+        plantToDelete = null
+        deleteDialog.close()
+        renderplants(plants)
+        Updatekpis(plants)
+    })
     add_button.addEventListener('click', () => {
         selectedPlant = null
         form.reset()

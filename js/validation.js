@@ -1,4 +1,4 @@
-const nameregex = /^[a-zA-Z]{2,}$/
+const nameregex = /^[a-zA-ZÀ-ÿ ]{2,}$/
 const quantityregex = /^[0-9]+$/
 const priceregex = /^\d+(\.\d+)?$/
 const imageregex = /^https?:\/\/\S+$/

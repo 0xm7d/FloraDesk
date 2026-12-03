@@ -1,5 +1,6 @@
 const template = document.getElementById('plant-card-template')
 const container = document.getElementById('plants-container')
+const dialog = document.getElementById('plant-dialog')
 export function renderplants(plants){
     // console.log(plants)
     container.innerHTML = ""
@@ -9,8 +10,9 @@ export function renderplants(plants){
     }
     else
         empty_state.classList.add('hidden')
-       for(const plant of plants){
-            const card = template.content.cloneNode(true)
+    for(const plant of plants){
+        const card = template.content.cloneNode(true)
+        const editBtn = card.querySelector('.edit-btn')
             card.querySelector('[data-field="name"]').textContent = plant.name
             card.querySelector('[data-field="scientific-name"]').textContent = plant.scientificName
             card.querySelector('[data-field="category"]').textContent = plant.category
@@ -21,6 +23,8 @@ export function renderplants(plants){
             const critic = card.querySelector('[data-field="critical-stock"]')
             if(plant.quantity <= 5)
                 critic.classList.remove('hidden')
+            editBtn.dataset.id = plant.id
             container.appendChild(card)
        }
+       
 }

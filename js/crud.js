@@ -2,6 +2,7 @@ import { validateName , validateQuantity , validatePrice , validateImage, valida
 import { renderplants } from "./ui.js"
 import { Updatekpis } from "./dashboard.js"
 const add_button = document.getElementById('add-plant-btn')
+const container = document.getElementById('plants-container')
 const dialog = document.getElementById('plant-dialog')
 const cancel_button = document.getElementById('cancel-plant')
 const close_btn = document.getElementById('close-dialog')
@@ -21,7 +22,28 @@ function clearErrors() {
     })
 }
 export function Crud(plants){
+    let selectedPlant = null
+    container.addEventListener('click',(e) => {
+        if(e.target.classList.contains('edit-btn')){
+            const id = e.target.dataset.id
+            selectedPlant = plants.find(plant => plant.id === id)
+            if(!selectedPlant)
+                return
+            clearErrors()
+            document.getElementById('plant-name').value = selectedPlant.name
+            document.getElementById('scientific-name').value = selectedPlant.scientificName
+            document.getElementById('plant-category').value = selectedPlant.category
+            document.getElementById('plant-exposure').value = selectedPlant.exposition
+            document.getElementById('plant-quantity').value = selectedPlant.quantity
+            document.getElementById('plant-price').value = selectedPlant.price
+            document.getElementById('plant-image').value = selectedPlant.image
+            dialog.showModal()
+        }
+       })
     add_button.addEventListener('click', () => {
+        selectedPlant = null
+        form.reset()
+        clearErrors()
         dialog.showModal()
     })
     close_btn.addEventListener('click', () => {
@@ -89,7 +111,7 @@ image.addEventListener('input', () => {
         }
         const quantity = document.getElementById('plant-quantity').value
         if(!validateQuantity(quantity)){
-            quantity_error.textContent = "Please select a valid category."
+            quantity_error.textContent = "Quantity must be a non-negative integer."
             return
         }
         const price = document.getElementById('plant-price').value
@@ -112,7 +134,17 @@ image.addEventListener('input', () => {
             price:Number(price),
             image : image
         }
-        plants.push(new_objet)
+        if(selectedPlant === null)
+            plants.push(new_objet)
+        else{
+            selectedPlant.name = name
+            selectedPlant.scientificName = scientificName
+            selectedPlant.category = category
+            selectedPlant.exposition = exposure
+            selectedPlant.quantity = Number(quantity)
+            selectedPlant.price = Number(price)
+            selectedPlant.image = image
+        }
         renderplants(plants)
         Updatekpis(plants)
         form.reset()

@@ -1,6 +1,6 @@
 const nameregex = /^[a-zA-ZÀ-ÿ ]{2,}$/
 const quantityregex = /^[0-9]+$/
-const priceregex = /^\d+(\.\d+)?$/
+const priceregex = /^\d+([,.]\d+)?$/
 const imageregex = /^https?:\/\/\S+$/
 const categories = ["Plante d'intérieur","Aromatique","Arbre fruitier","Succulente","Plante ornementale"]
 const exposures = ["Plein soleil","Mi-ombre","Ombre","Lumière indirecte"]

@@ -3,7 +3,7 @@ const totalStock = document.getElementById('total-stock')
 const inventory_value = document.getElementById('inventory-value')
 
 export function Updatekpis(plants){
-    const totalRef = plants.length
+    const totalRef = plants.filter(plant =>  plant.quantity > 0).length
         const totalSto = plants.reduce((acc , curr) => {
             return acc + curr.quantity
         },0)

@@ -89,7 +89,7 @@ const name = document.getElementById('plant-name')
 name.addEventListener('input',()=> {
     const value = name.value
     if(!validateName(value)){
-        name_error.textContent = "Name must contain at least 2 letters."
+        name_error.textContent = "Name must contain at least 2 letters"
     }
     else
         name_error.textContent = ""
@@ -98,7 +98,7 @@ const quantity = document.getElementById('plant-quantity')
 quantity.addEventListener('input', () => {
     const value = quantity.value
     if(!validateQuantity(value)){
-        quantity_error.textContent = "Quantity must be a non-negative integer."
+        quantity_error.textContent = "Quantity must be a non-negative integer"
     }
     else
         quantity_error.textContent = ""
@@ -108,7 +108,7 @@ const price = document.getElementById('plant-price')
 price.addEventListener('input', () => {
     const value = price.value
     if(!validatePrice(value)){
-        price_error.textContent = "Price must be a valid number greater than 0."
+        price_error.textContent = "Price must be a valid number greater than 0"
     }
     else
         price_error.textContent = ""
@@ -118,7 +118,7 @@ const image = document.getElementById('plant-image')
 image.addEventListener('input', () => {
     const value = image.value
     if(!validateImage(value)){
-        image_error.textContent = "Please enter a valid HTTP or HTTPS URL."
+        image_error.textContent = "URL Invalide"
     }
     else
         image_error.textContent = ""

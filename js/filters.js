@@ -1,5 +1,4 @@
 import { renderplants } from "./ui.js"
-
 const searchInput = document.getElementById('search-input')
 const categoryFilter = document.getElementById('category-filter')
 const sortSelect = document.getElementById('sort-select')

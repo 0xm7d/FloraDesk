@@ -2,6 +2,7 @@ import { validateName , validateQuantity , validatePrice , validateImage, valida
 import { renderplants } from "./ui.js"
 import { Updatekpis } from "./dashboard.js"
 import { applyFilters } from "./filters.js"
+import { savePlants } from "./storage.js"
 const add_button = document.getElementById('add-plant-btn')
 const container = document.getElementById('plants-container')
 const dialog = document.getElementById('plant-dialog')
@@ -66,8 +67,8 @@ export function Crud(plants){
         const index = plants.findIndex(plant => plant.id === plantToDelete.id)
         if (index === -1)
             return
-        console.log(index)
         plants.splice(index,1)
+        savePlants(plants)
         plantToDelete = null
         deleteDialog.close()
         applyFilters(plants)
@@ -167,8 +168,9 @@ image.addEventListener('input', () => {
             price:Number(price),
             image : image
         }
-        if(selectedPlant === null)
+        if(selectedPlant === null){
             plants.push(new_objet)
+        }
         else{
             selectedPlant.name = name
             selectedPlant.scientificName = scientificName
@@ -178,6 +180,7 @@ image.addEventListener('input', () => {
             selectedPlant.price = Number(price)
             selectedPlant.image = image
         }
+        savePlants(plants)
         applyFilters(plants)
         Updatekpis(plants)
         form.reset()

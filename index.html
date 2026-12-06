@@ -23,9 +23,9 @@
                 <a href="#dashboard" class="text-primary">Dashboard</a>
                 <a href="#inventory" class="text-muted hover:text-primary">Inventory</a>
             </div>
-            <button id="add-plant-btn" type="button" class="bg-primary text-white px-4 py-3 rounded-xl text-sm font-medium hover:opacity-90 transition">
-                + Add Plant
-            </button>
+                <button id="add-plant-btn" type="button" class="bg-primary text-white px-4 py-3 rounded-xl text-sm font-medium hover:opacity-90 transition">
+                    + Add Plant
+                </button>
       </nav>  
     </header>
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -117,12 +117,15 @@
             </section>
         </section>
         <section id="inventory" class="scroll-mt-28 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-2xl font-bold text-primary">Plant Inventory</h2>
                     <p class="text-sm text-muted mt-1">
                         Manage and monitor your plant collection.
                     </p>
+                    <button id="export-csv-btn" type="button" class="w-full sm:w-auto border border-primary text-primary px-4 py-3 rounded-xl text-sm font-medium hover:bg-primary hover:text-white transition">
+                        Export CSV
+                    </button>
                 </div>
                 <p class="text-sm text-muted">
                 <span id="results-count" aria-live="polite">0</span>plants found</p>

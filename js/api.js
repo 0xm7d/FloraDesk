@@ -11,7 +11,7 @@ export async function Fetchplant(){
 
 export async function getCoordinates(city) {
     try{
-        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en`)
+        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`)
         if(!response.ok){
             throw new Error(`Http Error ${response.status}`)
         }

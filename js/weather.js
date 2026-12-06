@@ -1,4 +1,5 @@
 import { getCoordinates, getWeather } from "./api.js"
+import { saveCity } from "./storage.js"
 const temperature = document.getElementById("temperature")
 const windSpeed = document.getElementById("wind-speed")
 const precipitation = document.getElementById("precipitation")
@@ -31,6 +32,7 @@ export async function displayWeather(city){
         else
             weatherAdvice.textContent = "Good conditions for plant care"
         weatherContent.classList.remove('hidden')
+        saveCity(city)
     }
     catch(err){
         weatherError.textContent = err.message

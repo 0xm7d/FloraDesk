@@ -4,13 +4,12 @@ export function exportCSV(plants){
         return `${plant.id},${plant.name},${plant.scientificName},${plant.category},${plant.exposition},${plant.quantity},${plant.price}`
     })
     const csvContent = headers + "\n" + rows.join("\n")
-    const blob = new Blob([csvContent], {type: "text/plain"})
+    const blob = new Blob([csvContent], {type: "text/csv"})
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
     link.download = 'plants.csv'
     link.click()
-    console.log(url)
 }
 export function initExport(plants){
     const export_btn = document.getElementById('export-csv-btn')

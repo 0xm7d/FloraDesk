@@ -14,8 +14,6 @@ export function searchPlants(plants, search){
 export function filterPlants(plants , category){
     if (category === "all")
         return plants
-    console.log("Selected category:", category)
-console.log("JSON category:", plants[0]?.category)
     const result = plants.filter((plant) => plant.category === category)
     return result
 }

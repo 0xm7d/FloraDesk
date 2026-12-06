@@ -185,7 +185,6 @@ image.addEventListener('input', () => {
         Updatekpis(plants)
         form.reset()
         dialog.close()
-        console.log(plants.length)
 
     })
 }

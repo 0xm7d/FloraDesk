@@ -2,7 +2,6 @@ const template = document.getElementById('plant-card-template')
 const container = document.getElementById('plants-container')
 const dialog = document.getElementById('plant-dialog')
 export function renderplants(plants){
-    // console.log(plants)
     container.innerHTML = ""
     document.getElementById('results-count').textContent = plants.length
     const empty_state = document.getElementById('empty-state')

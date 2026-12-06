@@ -34,7 +34,6 @@ export async function getWeather(latitude, longitude){
         if(!response.ok)
             throw new Error(`HTTP Error ${response.status}`)
         const data = await response.json()
-        console.log(data)
         return {
             ...data.current,
             precipitation: data.daily.precipitation_sum[0]
